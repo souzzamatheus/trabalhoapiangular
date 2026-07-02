@@ -1,0 +1,45 @@
+<section class="page-card">
+  <div class="page-header">
+    <div>
+      <p class="eyebrow">Lista</p>
+      <h2>Produtos</h2>
+    </div>
+    <button type="button" (click)="openCreate()">+ Adicionar</button>
+  </div>
+
+  <div class="filters">
+    <input [(ngModel)]="search" (ngModelChange)="applyFilters()" placeholder="Buscar produto" />
+    <select [(ngModel)]="selectedCategory" (ngModelChange)="applyFilters()">
+      <option value="all">Todas</option>
+      @for (category of categories; track category.id) {
+        <option [value]="category.name">{{ category.name }}</option>
+      }
+    </select>
+  </div>
+
+  @if (loading()) {
+    <p class="empty-state">Carregando produtos da Platzi Fake Store API...</p>
+  } @else {
+    <div class="card-grid">
+      @for (product of filteredProducts(); track product.id) {
+        <article class="product-card">
+          <img [src]="product.images[0]" [alt]="product.title" />
+          <div class="card-content">
+            <h3>{{ product.title }}</h3>
+            <p>{{ product.description }}</p>
+            <div class="meta-row">
+              <span class="price">R$ {{ product.price }}</span>
+              <span class="tag">{{ product.category.name }}</span>
+            </div>
+            <div class="actions">
+              <button type="button" class="secondary" (click)="openEdit(product)">Editar</button>
+              <button type="button" class="danger" (click)="remove(product)">Excluir</button>
+            </div>
+          </div>
+        </article>
+      } @empty {
+        <p class="empty-state">Nenhum produto encontrado.</p>
+      }
+    </div>
+  }
+</section>

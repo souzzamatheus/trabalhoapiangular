@@ -1,0 +1,21 @@
+<div class="app-shell">
+  <header class="topbar">
+    <div>
+      <h2>Platzi Store Manager</h2>
+      <p>Cadastro e organizacao de produtos</p>
+    </div>
+
+    <nav>
+      <a routerLink="/products">Produtos</a>
+      <a routerLink="/categories">Categorias</a>
+      @if (user()) {
+        <span class="user-pill">{{ user()?.name }}</span>
+        <button type="button" (click)="logout()">Sair</button>
+      }
+    </nav>
+  </header>
+
+  <main class="page-content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

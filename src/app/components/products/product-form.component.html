@@ -1,0 +1,35 @@
+<section class="page-card form-card">
+  <div class="page-header">
+    <div>
+      <p class="eyebrow">Prototipo</p>
+      <h2>{{ isEditing() ? 'Editar produto' : 'Novo produto' }}</h2>
+    </div>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" class="form-grid">
+    <label>
+      Nome do produto
+      <input formControlName="title" placeholder="Digite o nome" />
+    </label>
+
+    <label>
+      Preco
+      <input formControlName="price" type="number" />
+    </label>
+
+    <label>
+      Descricao
+      <textarea formControlName="description" rows="4"></textarea>
+    </label>
+
+    <label>
+      Categoria
+      <input formControlName="category" placeholder="Categoria" />
+    </label>
+
+    <div class="actions">
+      <button type="button" class="secondary" (click)="router.navigate(['/products'])">Cancelar</button>
+      <button type="submit">Salvar</button>
+    </div>
+  </form>
+</section>

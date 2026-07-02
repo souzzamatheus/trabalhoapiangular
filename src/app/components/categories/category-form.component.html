@@ -1,0 +1,25 @@
+<section class="page-card form-card">
+  <div class="page-header">
+    <div>
+      <p class="eyebrow">Prototipo</p>
+      <h2>{{ isEditing() ? 'Editar categoria' : 'Nova categoria' }}</h2>
+    </div>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" class="form-grid">
+    <label>
+      Nome da categoria
+      <input formControlName="name" placeholder="Digite o nome" />
+    </label>
+
+    <label>
+      URL da imagem
+      <input formControlName="image" placeholder="https://..." />
+    </label>
+
+    <div class="actions">
+      <button type="button" class="secondary" (click)="router.navigate(['/categories'])">Cancelar</button>
+      <button type="submit">Salvar</button>
+    </div>
+  </form>
+</section>

@@ -1,0 +1,64 @@
+.app-shell {
+  min-height: 100vh;
+  background: #f4f7fb;
+  color: #1f2937;
+}
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 20px clamp(20px, 4vw, 36px);
+  background: #172033;
+  color: white;
+  box-shadow: 0 12px 30px rgba(31, 41, 55, 0.16);
+}
+
+.topbar h2 {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 650;
+}
+
+.topbar p {
+  margin: 3px 0 0;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.94rem;
+  line-height: 1.45;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+nav a,
+nav button,
+.user-pill {
+  color: white;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+  padding: 9px 13px;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+nav a:hover,
+nav button:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+nav button {
+  cursor: pointer;
+}
+
+.page-content {
+  padding: 28px clamp(18px, 4vw, 48px);
+  max-width: 1320px;
+  margin: 0 auto;
+}

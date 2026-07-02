@@ -1,0 +1,44 @@
+<section class="login-page">
+  <div class="hero-panel">
+    <p class="eyebrow">Platzi Fake Store</p>
+    <h1>Gestao inteligente de produtos e categorias</h1>
+    <p>
+      Acesse o painel administrativo para consultar, filtrar e simular cadastros da loja.
+    </p>
+
+    <div class="stats">
+      <span><strong>JWT</strong> Autenticacao</span>
+      <span><strong>Guard</strong> Rotas protegidas</span>
+      <span><strong>CRUD</strong> Prototipado</span>
+    </div>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" class="auth-card">
+    <div class="form-header">
+      <span class="logo-mark">PF</span>
+      <div>
+        <p class="eyebrow">Area restrita</p>
+        <h2>Entrar no sistema</h2>
+      </div>
+    </div>
+
+    <label>
+      E-mail
+      <input formControlName="email" type="email" placeholder="admin@platzi.com" />
+    </label>
+
+    <label>
+      Senha
+      <input formControlName="password" type="password" placeholder="Digite sua senha" />
+    </label>
+
+    @if (error()) {
+      <p class="error">{{ error() }}</p>
+    }
+
+    <button type="submit" [disabled]="form.invalid || loading()">{{ loading() ? 'Entrando...' : 'Entrar' }}</button>
+
+    <p class="hint">Credenciais de teste: admin@mail.com / changeme.</p>
+  </form>
+</section>
+
